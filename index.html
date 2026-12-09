@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e4f2e9">
+  <meta name="description" content="Review Skillful vocabulary and grammar for EGC 2 with flashcards, practice quizzes and verb form tables.">
+  <title>EGC 2 Word Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="words.js"></script>
+  <script defer src="word-families.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="grammar.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#study">Skip to study tools</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#vocabulary">
+        <span class="brand-icon" data-icon="book" aria-hidden="true"></span>
+        <span><b>Word Studio</b><small>EGC 2 · Skillful 1</small></span>
+      </a>
+      <nav aria-label="Study modes">
+        <a href="#vocabulary" data-mode="vocabulary"><span data-icon="book"></span>Vocabulary</a>
+        <a href="#flashcards" data-mode="flashcards"><span data-icon="cards"></span>Flashcards</a>
+        <a href="#practice" data-mode="practice"><span data-icon="check"></span>Practice</a>
+        <a href="#grammar" data-mode="grammar"><span data-icon="table"></span>Grammar</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="course">SKILLFUL · LEVEL 1</p>
+        <h1 id="hero-title">EGC 2 <span>Vocabulary</span></h1>
+        <p class="hero-description">Explore the word lists, practise with flashcards and quizzes, and review verb forms.</p>
+        <p id="course-stats" class="course-stats"></p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img class="hero-image" src="study-mascot.webp" alt="" width="1050" height="700" fetchpriority="high">
+      </div>
+    </section>
+    <div class="study-layout">
+    <aside id="unit-sidebar" class="unit-sidebar" aria-labelledby="unit-heading">
+      <h2 id="unit-heading"><span data-icon="layers" aria-hidden="true"></span>Units</h2>
+      <div id="unit-options" role="group" aria-labelledby="unit-heading"></div>
+    </aside>
+    <section id="study" tabindex="-1" aria-labelledby="study-title">
+      <div class="section-head">
+        <div><h2 id="study-title">Vocabulary</h2><p id="study-description"></p></div>
+        <p id="study-meta" aria-live="polite"></p>
+      </div>
+      <form id="filters" class="filters" role="search">
+        <label id="search-field"><span class="sr-only">Search vocabulary</span>
+          <span class="search-box"><span data-icon="search" aria-hidden="true"></span><input id="search" type="search" placeholder="Search words or meanings…"></span>
+        </label>
+        <label id="unit-field">Unit <select id="unit"></select></label>
+        <fieldset>
+          <legend class="sr-only">Filter by skill</legend>
+          <div class="segmented">
+            <label><input type="radio" name="skill" value="" checked><span>All skills</span></label>
+            <label><input type="radio" name="skill" value="LS"><span>LS</span></label>
+            <label><input type="radio" name="skill" value="WR"><span>WR</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <div id="content"></div>
+      <p id="audio-status" role="status"></p>
+    </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>EGC 2 Word Studio</span><span>LS · Listening &amp; Speaking &nbsp; / &nbsp; WR · Writing &amp; Reading</span></footer>
+</body>
+</html>
