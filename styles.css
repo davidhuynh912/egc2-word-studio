@@ -57,6 +57,9 @@ h1, h2, h3, h4, p { margin: 0; }
 .hero-art::after { width: 250px; background: #eefbf48c; }
 .hero-art img { position: absolute; width: min(95%, 390px); height: 285px; object-fit: contain; }
 .workspace { display: grid; grid-template-columns: 190px minmax(0, 1fr); align-items: start; gap: 23px; padding-top: 30px; }
+@media (min-width: 901px) {
+  #main:has(> .workspace:not([hidden], .mock-workspace)) { margin-inline-start: 24px; }
+}
 .unit-panel { background: #fff; border: 1px solid var(--edge); border-radius: 20px; padding: 16px 12px; }
 .unit-title { display: flex; align-items: center; gap: 9px; margin: 2px 9px 12px; color: var(--ink); }
 .unit-title h2 { font-size: 1.1rem; }
