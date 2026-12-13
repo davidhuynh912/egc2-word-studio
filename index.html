@@ -1,75 +1,114 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e4f2e9">
-  <meta name="description" content="Review Skillful vocabulary and grammar for EGC 2 with flashcards, practice quizzes and verb form tables.">
-  <title>EGC 2 Word Studio</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#e8f4eb">
+  <meta name="description" content="Review Skillful 1 vocabulary and grammar across ten units with bilingual word lists, flashcards and practice.">
+  <title>David’s Review Hub · EGC 2</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=egc3-layout">
   <script defer src="words.js"></script>
-  <script defer src="word-families.js"></script>
+  <script defer src="source-families.js"></script>
   <script defer src="questions.js"></script>
+  <script defer src="study-data.js"></script>
   <script defer src="grammar.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="grammar-practice.js?v=egc3-layout"></script>
+  <script defer src="mock-tests.js"></script>
+  <script defer src="mock-tests-view.js?v=egc3-layout"></script>
+  <script defer src="app.js?v=egc3-layout"></script>
 </head>
 <body>
-  <a class="skip" href="#study">Skip to study tools</a>
-  <header class="top">
-    <div class="wrap top-inner">
-      <a class="brand" href="#vocabulary">
-        <span class="brand-icon" data-icon="book" aria-hidden="true"></span>
-        <span><b>Word Studio</b><small>EGC 2 · Skillful 1</small></span>
+  <a class="skip" href="#main">Skip to study content</a>
+  <div class="hub-layout">
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="brand" href="#home" aria-label="David’s Review Hub home">
+        <span class="brand-mark" data-icon="book"></span>
+        <span>David’s Review Hub<small>EGC 2 · Skillful 1</small></span>
       </a>
-      <nav aria-label="Study modes">
-        <a href="#vocabulary" data-mode="vocabulary"><span data-icon="book"></span>Vocabulary</a>
-        <a href="#flashcards" data-mode="flashcards"><span data-icon="cards"></span>Flashcards</a>
-        <a href="#practice" data-mode="practice"><span data-icon="check"></span>Practice</a>
-        <a href="#grammar" data-mode="grammar"><span data-icon="table"></span>Grammar</a>
+      <nav class="navigation" aria-label="Study modes">
+        <a href="#home" data-view="home"><span data-icon="home"></span>Home</a>
+        <a href="#vocabulary" data-view="vocabulary"><span data-icon="book"></span>Vocabulary</a>
+        <a href="#flashcards" data-view="flashcards"><span data-icon="cards"></span>Flashcards</a>
+        <a href="#grammar" data-view="grammar"><span data-icon="grammar"></span>Grammar</a>
+        <a href="#practice" data-view="practice"><span data-icon="pencil"></span>Vocabulary Practice</a>
+        <a href="#grammar-practice" data-view="grammar-practice"><span data-icon="check"></span>Grammar Practice</a>
+        <a href="#mock-tests" data-view="mock-tests"><span data-icon="check"></span>Mock Tests</a>
       </nav>
     </div>
   </header>
-  <main class="wrap">
+  <div class="hub-main">
+  <main id="main" class="frame" tabindex="-1">
+    <div id="home-page">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="course">SKILLFUL · LEVEL 1</p>
-        <h1 id="hero-title">EGC 2 <span>Vocabulary</span></h1>
-        <p class="hero-description">Explore the word lists, practise with flashcards and quizzes, and review verb forms.</p>
-        <p id="course-stats" class="course-stats"></p>
+        <p class="eyebrow">EGC 2 · SKILLFUL 1</p>
+        <h1 id="hero-title">Welcome to<br><em>David’s Review Hub</em></h1>
+        <p>Review vocabulary and grammar from Units 1–10, then see what you remember.</p>
+        <div class="home-actions">
+          <a class="button primary" href="#vocabulary">Explore vocabulary</a>
+          <a class="button" href="#grammar-practice">Practise grammar</a>
+        </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <img class="hero-image" src="study-mascot.webp" alt="" width="1050" height="700" fetchpriority="high">
-      </div>
+      <div class="hero-art" aria-hidden="true"><img src="study-mascot.webp" alt="" width="1050" height="700"></div>
     </section>
-    <div class="study-layout">
-    <aside id="unit-sidebar" class="unit-sidebar" aria-labelledby="unit-heading">
-      <h2 id="unit-heading"><span data-icon="layers" aria-hidden="true"></span>Units</h2>
-      <div id="unit-options" role="group" aria-labelledby="unit-heading"></div>
-    </aside>
-    <section id="study" tabindex="-1" aria-labelledby="study-title">
-      <div class="section-head">
-        <div><h2 id="study-title">Vocabulary</h2><p id="study-description"></p></div>
-        <p id="study-meta" aria-live="polite"></p>
+    <section aria-labelledby="home-study-title">
+      <h2 id="home-study-title">Choose what to study</h2>
+      <div class="home-tiles">
+        <a class="home-tile" href="#vocabulary"><span data-icon="book"></span><h3>Vocabulary</h3><p>Find words, meanings and British pronunciation.</p></a>
+        <a class="home-tile" href="#flashcards"><span data-icon="cards"></span><h3>Flashcards</h3><p>Flip cards, listen and review at your own pace.</p></a>
+        <a class="home-tile" href="#grammar"><span data-icon="grammar"></span><h3>Grammar</h3><p>Review Form, Meaning and Use for each topic.</p></a>
+        <a class="home-tile" href="#practice"><span data-icon="pencil"></span><h3>Vocabulary Practice</h3><p>Choose the word that fits the context.</p></a>
+        <a class="home-tile" href="#grammar-practice"><span data-icon="check"></span><h3>Grammar Practice</h3><p>Try four exercise types and check your answers.</p></a>
       </div>
-      <form id="filters" class="filters" role="search">
-        <label id="search-field"><span class="sr-only">Search vocabulary</span>
-          <span class="search-box"><span data-icon="search" aria-hidden="true"></span><input id="search" type="search" placeholder="Search words or meanings…"></span>
-        </label>
-        <label id="unit-field">Unit <select id="unit"></select></label>
-        <fieldset>
-          <legend class="sr-only">Filter by skill</legend>
-          <div class="segmented">
-            <label><input type="radio" name="skill" value="" checked><span>All skills</span></label>
-            <label><input type="radio" name="skill" value="LS"><span>LS</span></label>
-            <label><input type="radio" name="skill" value="WR"><span>WR</span></label>
-          </div>
-        </fieldset>
-      </form>
-      <div id="content"></div>
-      <p id="audio-status" role="status"></p>
     </section>
     </div>
+    <div id="source-notice"></div>
+    <div id="study-page" class="workspace" hidden>
+      <aside class="unit-panel" aria-label="Filter by unit">
+        <div class="unit-title"><span data-icon="layers"></span><h2>Units</h2></div>
+        <div id="unit-options" class="unit-options"></div>
+        <div class="mobile-units"><label for="unit-select">Study unit</label><select id="unit-select"></select></div>
+      </aside>
+      <section class="study" aria-labelledby="mode-title">
+        <header class="study-heading">
+          <div><h2 id="mode-title" tabindex="-1">Vocabulary</h2><p id="mode-description"></p></div>
+          <p id="scope-count" class="count" aria-live="polite"></p>
+        </header>
+        <div class="filters">
+          <div class="search" id="search-wrap">
+            <span data-icon="search"></span>
+            <input type="search" id="search" aria-label="Search vocabulary" placeholder="Search words or meanings…">
+          </div>
+          <div class="section-options" role="group" aria-label="Filter by skill">
+            <button type="button" data-section="all">All skills</button>
+            <button type="button" data-section="LS" aria-label="LS — Listening–Speaking">LS</button>
+            <button type="button" data-section="WR" aria-label="WR — Writing–Reading">WR</button>
+          </div>
+          <label class="grammar-language" id="grammar-language-wrap" hidden>
+            <input type="checkbox" role="switch" id="grammar-language" aria-controls="study-content">
+            <span>English + <span lang="vi">Tiếng Việt</span></span>
+          </label>
+        </div>
+        <div id="study-content"></div>
+      </section>
+    </div>
+    <audio id="pronunciation-player" preload="none" hidden></audio>
+    <div id="audio-status" role="status" class="audio-status" hidden></div>
+    <dialog id="flash-speed-dialog" class="flash-speed-dialog" aria-label="Slow down" aria-describedby="flash-speed-message">
+      <p id="flash-speed-message"></p>
+      <form method="dialog">
+        <button type="submit" class="button primary" autofocus>Got it!</button>
+      </form>
+    </dialog>
+    <noscript><p>Enable JavaScript to study on David’s Review Hub.</p></noscript>
   </main>
-  <footer class="wrap"><span>EGC 2 Word Studio</span><span>LS · Listening &amp; Speaking &nbsp; / &nbsp; WR · Writing &amp; Reading</span></footer>
+  <footer class="frame footer">
+    <span>David’s Review Hub · EGC 2</span>
+    <span>Skillful 1, Second Edition · LS = Listening–Speaking · WR = Writing–Reading</span>
+  </footer>
+  </div>
+  </div>
 </body>
 </html>
