@@ -76,6 +76,84 @@ const harderVocabulary = [
   [2, "in time", ["in time", "on time", "take your time", "kill time"],
     "The courier arrived later than the appointment, but the lab was still accepting samples. In other words, the delivery was ____ for the test, even though it was not punctual."],
 ];
+
+// One vocabulary and one grammar item from each set are used in every mock.
+const finalPractice = [
+  {
+    vocabulary: [
+      ["A2", 6, "snack", "Lunch is still an hour away, so I packed an apple to eat as a quick ____.", ["ingredient", "dessert", "product"]],
+      ["A2", 7, "calendar", "Check the ____ to see which day of the week your birthday falls on this year.", ["poem", "system", "method"]],
+      ["A2", 10, "charge", "My headphones have run out of power. Can I ____ them with your USB cable?", ["review", "check", "provide"]],
+      ["B1", 8, "background", "The boat fills the front of the photograph, and you can see a lighthouse in the ____ behind it.", ["frame", "shadow", "landscape"]],
+      ["B1", 9, "passive", "The organisers saw the problem getting worse. They stayed ____ throughout the meeting, neither raising the issue nor offering to help.", ["relaxed", "confused", "depressed"]],
+    ],
+    grammar: [
+      ["A2", "choice", "Among the three bags, this one has ____ pockets. The other pockets are all smaller.", "the largest", ["larger", "the larger", "most large"], "Use the superlative with “the” when comparing one item with the whole group."],
+      ["B1", "choice", "At the dairy, the cheese ____ in small boxes before workers load it onto vans.", "is packed", ["packs", "packed", "is packing"], "Use the present simple passive for a routine process when the subject receives the action."],
+      ["A2", "choice", "At the age of seven, Leo ____ already ride a bike without help.", "could", ["can", "is able to", "will be able to"], "Use “could” for a general ability in the past."],
+      ["B1", "choice", "Before she had a laptop, Nadia ____ all her homework by hand. Now she types it.", "used to write", ["use to write", "used to wrote", "was used write"], "Use “used to” with the base verb for a past habit that has changed."],
+      ["B1", "choice", "The numbers did not match. The editor suggested ____ the survey before agreeing ____ the findings.", "repeating / to publish", ["to repeat / to publish", "repeating / publishing", "repeat / publish"], "Use an -ing form after “suggest” and a to-infinitive after “agree”."],
+    ],
+  },
+  {
+    vocabulary: [
+      ["A2", 6, "dessert", "For the sweet course at the end of dinner, we chose fresh fruit for ____.", ["snack", "beef", "ingredients"]],
+      ["A2", 10, "battery", "The remote control works again after I replace its ____ with a new one.", ["document", "program", "pattern"]],
+      ["A2", 8, "directions", "We asked for ____ to the museum, and a cyclist told us which streets to take.", ["degrees", "conditions", "adults"]],
+      ["B1", 8, "navigate", "With no mobile signal, we used the river and a compass to ____ through the valley.", ["shoot", "select", "decorate"]],
+      ["B1", 2, "efficient", "Entering all the names at once is more ____ than opening a new form for each person. It takes half as long.", ["typical", "essential", "regular"]],
+    ],
+    grammar: [
+      ["A2", "choice", "Of all the singers at the festival, Ava gave ____ performance. The judges ranked her first.", "the best", ["better", "best", "the better"], "Use “the best” to describe the highest-ranked performance in a group."],
+      ["A2", "fill", "After art class, the paintbrushes ____ in warm water before they go back in the cupboard.", "are washed", [], "Use “are” plus the past participle for a plural subject in the present simple passive.", "Use WASH in the present simple passive."],
+      ["B1", "choice", "There ____ a bank on this corner. These days the building is a gym.", "used to be", ["use to be", "used to being", "was used be"], "Use “used to be” for a situation that existed in the past and has changed."],
+      ["B1", "fill", "The town hall ____ by a young architect in 1984.", "was designed", [], "Use “was” and the past participle for a singular subject in the past simple passive.", "Use DESIGN in the past simple passive."],
+      ["B1", "choice", "We brought a torch ____ see the path after sunset.", "so as to", ["so that", "because of", "in case"], "Use “so as to” followed by the base verb to express purpose."],
+    ],
+  },
+  {
+    vocabulary: [
+      ["A2", 6, "delicious", "The bread tasted so ____ that we bought another loaf to eat on the way home.", ["raw", "instant", "typical"]],
+      ["A2", 6, "ingredients", "Let's check whether we have all the ____ for the cake, including flour and eggs.", ["calories", "percent", "colleague"]],
+      ["B1", 10, "dull", "The lecture was so ____ that I struggled to stay awake. Every slide repeated the same point.", ["unusual", "funny", "interesting"]],
+      ["B1", 9, "progress", "Last month she could only read a few words. Now she can finish a whole page, which shows real ____.", ["medicine", "reality", "control"]],
+      ["A2", 8, "landscape", "The artist painted the whole ____ around the farm, including the hills, river and fields.", ["frame", "focus", "mood"]],
+    ],
+    grammar: [
+      ["A2", "choice", "Evan ____ takes the lift. He uses the stairs every single time.", "never", ["always", "sometimes", "usually"], "Use “never” for an action that does not happen at any time."],
+      ["A2", "choice", "I normally cycle to the office, but right now ____ a taxi because my bike has a flat tyre.", "I'm taking", ["I take", "I took", "I've taken"], "Use the present continuous for the action in progress right now."],
+      ["B1", "choice", "Sara ____ in this flat since she started university and still lives there.", "has lived", ["lives", "is living", "lived"], "Use the present perfect with “since” for a situation that continues to the present."],
+      ["A2", "choice", "There isn’t ____ flour left in the bag, so we need to buy some before baking.", "much", ["many", "a few", "several"], "Use “much” with an uncountable noun such as “flour”."],
+      ["B1", "fill", "On Sundays, Maya enjoys ____ the guitar with friends.", "playing", [], "Use the -ing form after “enjoy” when it is followed by another verb.", "Use the correct form of PLAY."],
+    ],
+  },
+];
+
+function spreadFinalPractice(items, testIndex) {
+  const claimed = new Set();
+  for (const [sourceIndex, source] of finalPractice.entries()) {
+    const rowIndex = (testIndex + sourceIndex) % source.vocabulary.length;
+    const [vLevel, unit, word, vPrompt, vDistractors] = source.vocabulary[rowIndex];
+    const [gLevel, type, gPrompt, answer, gDistractors, explanation, cue = ""] = source.grammar[rowIndex];
+    const entry = vocabulary.entries.find(item => item.word === word && item.unit === unit);
+    const replacements = [
+      { type: "context", level: vLevel, prompt: vPrompt, cue: "", answers: [word],
+        options: vocabularyMockChoices({ options: [word, ...vDistractors] }), explanation: `${word} means ${entry.en}.` },
+      { type, level: gLevel, prompt: gPrompt, cue, answers: [answer], explanation,
+        options: vocabularyMockChoices({ options: gDistractors.length ? [answer, ...gDistractors] : [] }) },
+    ];
+    for (const item of replacements) {
+      const slots = items.map((question, index) => ({ question, index }))
+        .filter(({ question, index }) => question.type === item.type && question.level === item.level && !claimed.has(index));
+      if (!slots.length) throw new Error(`No ${item.level} ${item.type} slot for the review question`);
+      const slot = slots[(testIndex * 3 + sourceIndex * 2) % slots.length].index;
+      items[slot] = item;
+      claimed.add(slot);
+    }
+  }
+  return items;
+}
+
 function vocabularyMockChoices(question) {
   return question.options.map(word => ({ value: word, label: word }));
 }
@@ -155,7 +233,7 @@ function buildMockTestBank() {
       }
       throw new Error(`No unique mock item for ${type} ${position + 1}`);
     }));
-    return [...context, ...matching, ...wordForms, ...grammar];
+    return spreadFinalPractice([...context, ...matching, ...wordForms, ...grammar], testIndex);
   });
 }
 
