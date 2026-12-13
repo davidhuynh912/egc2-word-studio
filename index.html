@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e8f4eb">
   <meta name="description" content="Review Skillful 1 vocabulary and grammar across ten units with bilingual word lists, flashcards and practice.">
-  <title>David’s Review Hub · EGC 2</title>
+  <title>David's Review Hub - EGC 2</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=egc3-layout">
+  <link rel="stylesheet" href="styles.css?v=homepage-reveal">
   <script defer src="words.js"></script>
   <script defer src="source-families.js"></script>
   <script defer src="questions.js"></script>
@@ -24,7 +24,7 @@
   <header class="topbar">
     <div class="frame topbar-inner">
       <a class="brand" href="#home" aria-label="David’s Review Hub home">
-        <span class="brand-mark" data-icon="book"></span>
+        <img class="brand-mark" src="favicon.svg" alt="" width="43" height="43">
         <span>David’s Review Hub<small>EGC 2 · Skillful 1</small></span>
       </a>
       <nav class="navigation" aria-label="Study modes">
@@ -44,7 +44,12 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow">EGC 2 · SKILLFUL 1</p>
-        <h1 id="hero-title">Welcome to<br><em>David’s Review Hub</em></h1>
+        <h1 id="hero-title">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="welcome-title-static.webp">
+            <img src="welcome-title-reveal.webp" alt="Welcome to David’s Review Hub" width="1284" height="314">
+          </picture>
+        </h1>
         <p>Review vocabulary and grammar from Units 1–10, then see what you remember.</p>
         <div class="home-actions">
           <a class="button primary" href="#vocabulary">Explore vocabulary</a>
