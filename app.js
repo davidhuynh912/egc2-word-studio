@@ -52,8 +52,13 @@ const text = value => String(value).replace(/[&<>"']/g, letter => ({
 })[letter]);
 const normalize = value => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/đ/g, "d");
 const searchable = new Map(vocabulary.entries.map(entry => [
-  entry.id, normalize([entry.word, entry.uk, entry.en, entry.vi, entry.example, entry.collocations, entry.family].join("\n")),
+  entry.id, normalize([entry.word, entry.uk, entry.en, entry.vi, entry.example, entry.collocations, ...familyLabels(entry)].join("\n")),
 ]));
+
+function familyLabels(entry) {
+  return (entry.family ?? []).filter(([word]) => !/^\s*[-–—]*\s*$/.test(word))
+    .map(([word, partOfSpeech]) => partOfSpeech ? `${word} (${partOfSpeech})` : word);
+}
 
 function load(key, fallback) {
   try { return JSON.parse(localStorage.getItem("egc2-hub-" + key)) ?? fallback; }
@@ -192,8 +197,21 @@ function wordCard(entry) {
   return `<article class="word-card">
     <header class="word-head"><div><h5>${text(entry.word || "Word unavailable")}</h5>${metadata(entry)}</div>${speaker(entry)}</header>
     ${definitions(entry)}
-    ${entry.family && entry.family !== "—" ? `<details class="word-family"><summary>Word family</summary><p>${text(entry.family)}</p></details>` : ""}
+    ${wordFamilyMarkup(entry)}
   </article>`;
+}
+
+function wordFamilyMarkup(entry) {
+  const forms = familyLabels(entry);
+  if (!forms.length) return "";
+  const list = items => `<ul class="word-family-forms" role="list">${items.map(form => `<li>${text(form)}</li>`).join("")}</ul>`;
+  const remaining = forms.slice(2);
+  return `<section class="word-family" aria-label="Word Family">
+    <p class="word-family-title">Word Family</p>
+    ${list(forms.slice(0, 2))}
+    ${remaining.length ? `<details><summary><span class="word-family-more">Show ${remaining.length} more</span>
+      <span class="word-family-less">Show less</span></summary>${list(remaining)}</details>` : ""}
+  </section>`;
 }
 
 function empty(title, description) {
@@ -339,9 +357,10 @@ function flashView() {
             <span class="flash-word">${text(card.word)}</span>
             <span class="flash-hint">Tap to reveal</span>
           </div>
-          <div id="card-details" class="flash-face flash-back" aria-hidden="${!revealed}">
+          <div id="card-details" class="flash-face flash-back" aria-hidden="${!revealed}" ${revealed ? "" : "inert"}>
             <span class="flash-back-word">${text(card.word)}</span>
             ${metadata(card)}${definitions(card)}
+            ${wordFamilyMarkup(card)}
             <span class="flash-hint">Tap to hide</span>
           </div>
         </div>
@@ -373,7 +392,10 @@ function flipCard(button) {
   const shell = button.closest(".flash-card");
   shell.classList.toggle("revealed", revealed);
   shell.querySelector(".flash-front").setAttribute("aria-hidden", String(revealed));
-  shell.querySelector(".flash-back").setAttribute("aria-hidden", String(!revealed));
+  const back = shell.querySelector(".flash-back");
+  back.setAttribute("aria-hidden", String(!revealed));
+  back.inert = !revealed;
+  if (!revealed) back.querySelector(".word-family details")?.removeAttribute("open");
   button.setAttribute("aria-expanded", String(revealed));
   button.setAttribute("aria-label", `${card.word}. ${revealed ? "Hide" : "Reveal"} details`);
   if (revealed && !learned.has(card.id)) {

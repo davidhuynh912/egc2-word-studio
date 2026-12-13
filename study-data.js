@@ -1,18 +1,12 @@
 "use strict";
 
-const sourceFamilyByWord = new Map(sourceFamilies.flatMap(pair =>
-  pair.map(([word, pos]) => [`${word}|${pos}`, pair])));
 const vocabulary = {
   units: Object.fromEntries(window.wordEntries.map(entry => [entry.unit, entry.title])),
-  entries: window.wordEntries.map(entry => {
-    const pair = sourceFamilyByWord.get(`${entry.word}|${entry.pos}`)
-      ?? sourceFamilyByWord.get(`${entry.word.split(" → ")[0]}|${entry.pos.split(" → ")[0]}`);
-    return {
-      ...entry,
-      section: entry.skill,
-      family: pair?.map(([word, pos]) => `${word} (${pos})`).join(" · "),
-    };
-  }),
+  entries: window.wordEntries.map(entry => ({
+    ...entry,
+    section: entry.skill,
+    family: window.wordFamilies[entry.id] ?? [],
+  })),
   issues: [],
 };
 const clips = Object.fromEntries(vocabulary.entries.filter(entry => entry.audio?.length)

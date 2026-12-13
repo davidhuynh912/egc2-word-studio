@@ -132,9 +132,14 @@ button[aria-pressed="true"] .unit-index { background: var(--blue); color: #fff; 
 .field { display: inline-block; font-size: .73rem; font-weight: 800; color: #5b7f6a; margin-right: 7px; vertical-align: .08em; }
 .example { margin-top: 10px; background: #f4faf7; padding: 9px 10px; border-radius: 8px; color: #476353; }
 .example span:last-child { white-space: pre-wrap; }
-.word-family { margin-top: 8px; color: #4e735e; }
-.word-family summary { cursor: pointer; width: fit-content; font-size: .87rem; }
-.word-family p { white-space: pre-wrap; margin-top: 5px; }
+.word-family { padding-top: 8px; border-top: 1px solid var(--edge); text-align: left; }
+.word-card .word-family { margin-top: 8px; }
+.word-family-title { color: #3f875e; font-size: .87rem; font-weight: 800; }
+.word-family-forms { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0 0; padding: 0; list-style: none; }
+.word-family-forms li { padding: 3px 8px; border-radius: 6px; background: #ecfbf3; color: #3c694f; font-size: .88rem; overflow-wrap: anywhere; }
+.word-family summary { width: fit-content; min-height: 44px; padding: 11px 0; cursor: pointer; color: #3f875e; font-size: .87rem; }
+.word-family details:not([open]) .word-family-less,
+.word-family details[open] .word-family-more { display: none; }
 .panel { padding: clamp(16px, 3.5vw, 30px); }
 .grammar-lessons { display: grid; gap: 14px; margin-top: 12px; }
 .grammar-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; }
@@ -218,8 +223,11 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
 .flash-front { background: #f0fcf5; }
 .flash-back { background: #f4fdf8; transform: rotateX(180deg); }
 .flip-trigger { position: absolute; inset: 0; z-index: 1; background: transparent; border: 0; border-radius: inherit; }
+.flash-card.revealed .flash-rotor { position: relative; z-index: 2; pointer-events: none; }
+.flash-card.revealed .word-family summary { pointer-events: auto; }
 .flash-face .word-meta { justify-content: center; }
 .flash-face .definitions { width: min(100%, 620px); }
+.flash-back .word-family { width: min(100%, 620px); }
 .flash-word { font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.2; font-weight: 800; letter-spacing: -.034em; overflow-wrap: anywhere; max-width: 100%; }
 .flash-back-word { max-width: 100%; font-size: 1.25rem; font-weight: 800; overflow-wrap: anywhere; }
 .flash-hint { color: #4c8866; font-weight: 700; }
