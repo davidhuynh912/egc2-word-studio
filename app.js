@@ -184,9 +184,14 @@ function metadata(entry) {
     ${spelling ? `<span class="alternate-spelling">UK spelling <strong>${text(spelling)}</strong></span>` : ""}</span>`;
 }
 
-function definitions(entry) {
+function cefrBadge(entry) {
+  const level = window.entryCEFR[entry.id];
+  return level ? `<span class="cefr-badge" aria-label="CEFR ${level}">${level}</span>` : "";
+}
+
+function definitions(entry, showLevel = false) {
   return `<div class="definitions">
-    <p><span class="field">EN</span>${text(entry.en || "Unavailable")}</p>
+    <p><span class="field">EN</span>${showLevel ? cefrBadge(entry) : ""}${text(entry.en || "Unavailable")}</p>
     <p lang="vi"><span class="field" lang="en">VI</span>${text(entry.vi || "Không có")}</p>
     ${entry.collocations ? `<p class="collocations"><span class="field">COLLOCATIONS</span><span>${text(entry.collocations)}</span></p>` : ""}
     <p class="example"><span class="field">EXAMPLE</span><span>${text(entry.example || "Unavailable")}</span></p>
@@ -195,7 +200,7 @@ function definitions(entry) {
 
 function wordCard(entry) {
   return `<article class="word-card">
-    <header class="word-head"><div><h5>${text(entry.word || "Word unavailable")}</h5>${metadata(entry)}</div>${speaker(entry)}</header>
+    <header class="word-head"><div><div class="cefr-title">${cefrBadge(entry)}<h5>${text(entry.word || "Word unavailable")}</h5></div>${metadata(entry)}</div>${speaker(entry)}</header>
     ${definitions(entry)}
     ${wordFamilyMarkup(entry)}
   </article>`;
@@ -345,23 +350,24 @@ function flashView() {
   }
   const card = deck[cardIndex];
   content.innerHTML = `<div class="panel">
-    <div class="meter-label"><span>Card ${cardIndex + 1} of ${deck.length}</span><span data-card-progress></span></div>
+    <div class="meter-label flash-meter"><span>Card ${cardIndex + 1} of ${deck.length}</span><span data-card-progress></span></div>
     <progress value="0" max="${deck.length}" aria-label="Cards reviewed"></progress>
     <div class="flash-shell">
       <div class="flash-tools"><span> ${card.unit ? `Unit ${card.unit} · ${text(vocabulary.units[card.unit])}` : "Classification needs review"} ${pill(card.section)}</span>${speaker(card)}</div>
       <div class="flash-card ${revealed ? "revealed" : ""}">
         <button type="button" class="flip-trigger" data-action="flip" aria-expanded="${revealed}" aria-controls="card-details"
-          aria-label="${text(card.word)}. ${revealed ? "Hide" : "Reveal"} details"></button>
+          aria-label="${text(card.word)}. ${revealed ? "Hide" : "Reveal"} details"><span aria-hidden="true">Hide details</span></button>
         <div class="flash-rotor">
           <div class="flash-face flash-front" aria-hidden="${revealed}">
-            <span class="flash-word">${text(card.word)}</span>
+            <div class="cefr-title">${cefrBadge(card)}<span class="flash-word">${text(card.word)}</span></div>
             <span class="flash-hint">Tap to reveal</span>
           </div>
           <div id="card-details" class="flash-face flash-back" aria-hidden="${!revealed}" ${revealed ? "" : "inert"}>
-            <span class="flash-back-word">${text(card.word)}</span>
-            ${metadata(card)}${definitions(card)}
-            ${wordFamilyMarkup(card)}
-            <span class="flash-hint">Tap to hide</span>
+            <div class="flash-back-scroll" tabindex="0" role="region" aria-label="Card details">
+              <span class="flash-back-word">${text(card.word)}</span>
+              ${metadata(card)}${definitions(card, true)}
+              ${wordFamilyMarkup(card)}
+            </div>
           </div>
         </div>
       </div>
@@ -395,6 +401,7 @@ function flipCard(button) {
   const back = shell.querySelector(".flash-back");
   back.setAttribute("aria-hidden", String(!revealed));
   back.inert = !revealed;
+  back.querySelector(".flash-back-scroll").scrollTop = 0;
   if (!revealed) back.querySelector(".word-family details")?.removeAttribute("open");
   button.setAttribute("aria-expanded", String(revealed));
   button.setAttribute("aria-label", `${card.word}. ${revealed ? "Hide" : "Reveal"} details`);
@@ -674,6 +681,17 @@ function allowFlashNavigation() {
 
 function handleAction(event) {
   const button = event.target.closest("[data-action]");
+  if (!button && mode === "flashcards" && revealed) {
+    const back = event.target.closest(".flash-back");
+    if (back && !event.target.closest("summary, button, a, input, select, textarea") &&
+        !window.getSelection()?.toString()) {
+      const scroll = back.querySelector(".flash-back-scroll");
+      if (event.target !== scroll || event.offsetX < scroll.clientWidth) {
+        flipCard(back.closest(".flash-card").querySelector(".flip-trigger"));
+      }
+    }
+    return;
+  }
   if (!button || button.disabled) return;
   const { action, id, question, key } = button.dataset;
   if (action === "speak") {
