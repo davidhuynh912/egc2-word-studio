@@ -282,7 +282,18 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
 .mock-choices label:has(input:checked) { border-color: var(--blue); background: #f0fcf5; }
 .mock-choices input { width: 17px; height: 17px; margin: 4px 0 0; accent-color: var(--blue); }
 .mock-result h4 { margin: 6px 0; }
-.mock-result { overflow-wrap: anywhere; }
+.mock-result { overflow-wrap: anywhere; scroll-margin-top: 16px; }
+.mock-score-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 24px; }
+@media (min-width: 1050px) {
+  .mock-score-panel { grid-template-columns: minmax(210px, 1fr) minmax(0, 2.4fr); }
+}
+.mock-result-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 5px; margin-block: 8px; }
+.mock-result-number { min-height: 44px; border: 1px solid var(--edge); border-radius: 8px; font-weight: 700; }
+.mock-result-legend { display: flex; flex-wrap: wrap; gap: 6px; font-size: .8rem; }
+.mock-result-legend span { border-radius: 5px; padding: 2px 7px; }
+.mock-score-panel .correct { color: #164f39; background: #e0f4e9; border-color: #a9d8c0; }
+.mock-score-panel .incorrect { color: #822f40; background: #ffe7ea; border-color: #ecc3cb; }
+.mock-score-panel .unanswered { color: #4e5f57; background: #f0f3f1; }
 .mock-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 620px) {
   .mock-navigator { grid-template-columns: minmax(0, 1fr); }

@@ -119,21 +119,33 @@ function mockResults(attempt) {
   const correct = questions.map((question, index) => mockCorrect(question, responses[index]));
   const score = mockScore(attempt);
   const vocabularyScore = correct.slice(0, 20).filter(Boolean).length;
+  const statuses = correct.map((right, index) => right ? "Correct" :
+    responses[index]?.trim() ? "Incorrect" : "Unanswered");
+  const questionMap = statuses.map((status, index) => `<button type="button"
+    class="mock-result-number ${status.toLowerCase()}" data-mock-action="review-question" data-value="${index + 1}"
+    aria-label="Question ${index + 1}, ${status}">${index + 1}</button>`).join("");
   const results = questions.map((question, index) => {
     const response = responses[index]?.trim();
     const right = correct[index];
-    return `<article class="panel mock-result">
+    return `<article class="panel mock-result" id="mock-result-${index + 1}" tabindex="-1">
       <p class="quiz-meta"><span>Question ${index + 1} · ${mockTypeDetails[question.type][0]} · ${question.level}</span>
-        <span>${right ? "Correct" : response ? "Incorrect" : "Unanswered"}</span></p>
+        <span>${statuses[index]}</span></p>
       <h4>${mockPrompt(question.prompt)}</h4>
       <p>Your answer: <strong>${response ? text(mockAnswerLabel(question, response)) : "—"}</strong></p>
       ${right ? "" : `<p>Correct answer: <strong>${text(mockAnswerLabel(question, question.answers[0]))}</strong></p><p>${text(question.explanation)}</p>`}
     </article>`;
   }).join("");
-  return `<section class="panel mock-step">
+  return `<section class="panel mock-step mock-score-panel">
+    <div>
     <h4 class="question" data-mock-question tabindex="-1">Score ${score}/40</h4>
     <p>Vocabulary ${vocabularyScore}/20 · Grammar ${score - vocabularyScore}/20</p>
     <div class="controls">${mockButton("retry", "Retry this test", { primary: true })}</div>
+    </div>
+    <section aria-labelledby="mock-result-map-title">
+      <h4 id="mock-result-map-title">Review questions</h4>
+      <div class="mock-result-map">${questionMap}</div>
+      <p class="mock-result-legend"><span class="correct">Correct</span><span class="incorrect">Incorrect</span><span class="unanswered">Unanswered</span></p>
+    </section>
   </section>
   <div class="mock-results">${results}</div>`;
 }
@@ -142,6 +154,12 @@ function handleMockClick(event) {
   const button = event.target.closest("[data-mock-action]");
   if (!button) return;
   const action = button.dataset.mockAction;
+  if (action === "review-question") {
+    const result = document.getElementById(`mock-result-${button.dataset.value}`);
+    result?.focus({ preventScroll: true });
+    result?.scrollIntoView({ block: "start" });
+    return;
+  }
   if (action === "list") activeMock = null;
   if (action === "open") activeMock = Number(button.dataset.value);
   if (activeMock !== null && (action === "retry" || !mockAttempts.has(activeMock))) {
