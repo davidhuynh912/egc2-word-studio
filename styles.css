@@ -283,6 +283,8 @@ progress::-moz-progress-bar { background: var(--blue); border-radius: 99px; }
 .mock-choices input { width: 17px; height: 17px; margin: 4px 0 0; accent-color: var(--blue); }
 .mock-result h4 { margin: 6px 0; }
 .mock-result { overflow-wrap: anywhere; scroll-margin-top: 16px; }
+.mock-back-top { position: fixed; z-index: 4; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); background: var(--surface); box-shadow: 0 2px 10px #233f3126; }
+.mock-results { padding-bottom: 60px; }
 .mock-score-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 24px; }
 @media (min-width: 1050px) {
   .mock-score-panel { grid-template-columns: minmax(210px, 1fr) minmax(0, 2.4fr); }

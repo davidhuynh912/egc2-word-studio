@@ -147,13 +147,19 @@ function mockResults(attempt) {
       <p class="mock-result-legend"><span class="correct">Correct</span><span class="incorrect">Incorrect</span><span class="unanswered">Unanswered</span></p>
     </section>
   </section>
-  <div class="mock-results">${results}</div>`;
+  <div class="mock-results">${results}</div>
+  <button type="button" class="button mock-back-top" data-mock-action="back-to-top"><span aria-hidden="true">↑</span> Back to top</button>`;
 }
 
 function handleMockClick(event) {
   const button = event.target.closest("[data-mock-action]");
   if (!button) return;
   const action = button.dataset.mockAction;
+  if (action === "back-to-top") {
+    content.querySelector("[data-mock-question]")?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+    return;
+  }
   if (action === "review-question") {
     const result = document.getElementById(`mock-result-${button.dataset.value}`);
     result?.focus({ preventScroll: true });
