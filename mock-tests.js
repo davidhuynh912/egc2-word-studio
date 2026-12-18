@@ -5,9 +5,8 @@ const mockTypeDetails = {
   match: ["Vocabulary", "Matching", "Use each meaning once."],
   form: ["Vocabulary", "Word family", "Use the correct form of the word in brackets."],
   choice: ["Grammar", "Multiple choice", "Choose the best answer."],
-  fill: ["Grammar", "Fill in the blank", "Type the words that complete the sentence."],
-  correction: ["Grammar", "Error correction", "Correct the error and write the full sentence."],
-  apply: ["Grammar", "Sentence rewriting", "Rewrite with the cue and keep the meaning."],
+  fill: ["Grammar", "Choose the correct option", "Choose the correct word(s) to complete the sentence."],
+  correction: ["Grammar", "Error correction", "Each sentence has ONE mistake. Find it and type only the corrected word(s)."],
 };
 
 const mockWordForms = [
@@ -59,32 +58,84 @@ const levelSequence = {
   context: ["A2", "A2", "A2", "A2", "A2", "B1", "B1", "B1", "B1", "B2"],
   match: ["A2", "A2", "A2", "A2", "A2"],
   form: ["A2", "A2", "B1", "B1", "B2"],
-  choice: ["A2", "A2", "A2", "A2", "A2", "A2", "B1", "B1"],
-  fill: ["A2", "A2", "A2", "A2", "B1", "B1"],
-  correction: ["A2", "A2", "B1"],
-  apply: ["B1", "B2", "B2"],
+  choice: ["A2", "A2", "A2", "A2", "A2", "A2", "A2", "B1", "B1", "B1"],
+  fill: ["A2", "A2", "A2", "B1", "B1"],
+  correction: ["A2", "A2", "B1", "B2", "B2"],
 };
-// Grammar fill-in questions need a base form or a bounded choice of function words.
-const mockFillCues = {
-  present: ["DO (present simple)", "DO (present simple)", "DO (present simple)", "BE (present simple)", "WHO / WHERE", "DO (present simple)", "DO (present simple)", "BE (present simple)"],
-  habits: ["WALK", "SHARE", "NOT INTERRUPT", "HAVE", "BE", "LISTEN", "NOT USE", "HELP"],
-  frequency: ["ALWAYS / NEVER", "ALWAYS / NEVER", "USUALLY / RARELY", "USUALLY / RARELY", "OFTEN / MANY", "SOMETIMES / ALWAYS", "ALWAYS / NEVER", "OFTEN / HARDLY EVER"],
-  quantity: ["MUCH / MANY", "MUCH / MANY", "A LITTLE / A FEW", "SEVERAL / MUCH / A LITTLE", "ANY / MANY", "A FEW / A LITTLE", "PLENTY OF / SEVERAL", "SOME / MANY"],
-  comparison: ["CHEAP", "CLOSE", "QUIET", "GOOD", "CHEAP", "SMALL", "GOOD", "LESS / LEAST / MORE"],
-  articles: Array(8).fill("A / AN / THE"),
-  progressive: ["WRITE", "BUILD", "INCREASE", "BE (present continuous)", "BE (present continuous)", "DRIVE", "NOT USE", "WAIT"],
-  advice: ["SHOULD / SHOULDN’T", "SHOULD / SHOULDN’T", "ASK", "CHECK", "LISTEN", "SHOULD / SHOULDN’T", "BRING", "THANK"],
-  perfect: ["USE", "VISIT", "HAVE (present perfect)", "NOT HAVE", "SINCE / FOR", "SINCE / FOR", "HAVE (present perfect)", "LOSE"],
-  passive: ["WASH", "POUR", "WEIGH", "BE (present simple passive)", "BE (present simple passive)", "REMOVE", "NOT COOK", "KEEP"],
-  ability: ["REMEMBER", "IDENTIFY", "MEMORISE", "CAN / COULD", "BE (present simple)", "RECALL", "BE (present simple)", "EXPLAIN"],
-  timeAbility: ["CAN (past ability)", "BE ABLE TO", "BE ABLE TO (past ability)", "CAN / COULD", "CAN (past ability)", "USE", "NOT BE ABLE TO (past ability)", "CAN / COULD"],
-  gerund: ["TAKE", "PHOTOGRAPH", "TOUCH", "BUY", "EDIT", "SHOW", "PHOTOGRAPH", "SHARE"],
-  purpose: ["WARN", "MAKE", "NOT DISTURB", "DRAW", "SHOW", "READ", "SEE", "EXPLAIN"],
-  used: Array(8).fill("USE TO (past habit)"),
-  past: ["DESIGN", "RELEASE", "RELEASE", "DO (past simple)", "BE (past simple passive)", "PUBLISH (past simple)", "BE (past simple)", "BE (past simple passive)"],
-  will: ["WILL / WON’T", "WILL / WON’T", "WILL / WON’T", "WILL / WON’T", "MAKE", "HIRE", "WILL / WON’T", "ANSWER"],
-  future: ["BE GOING TO", "BE GOING TO", "WILL / BE GOING TO", "BE", "BE GOING TO", "WILL / BE GOING TO", "OPEN", "NOT BE"],
-};
+const mockInline = [
+  [
+    ["The bus was late ___ the heavy traffic.", "because of", "because", "so", "Because of introduces a noun phrase."],
+    ["There are only ___ eggs left in the fridge.", "a few", "a little", "much", "Use a few with plural countable nouns."],
+    ["I went to the library ___ return my books.", "to", "for", "because", "Use to + base verb for purpose."],
+    ["We turned the music down ___ the neighbours could sleep.", "so that", "because of", "so as to", "So that introduces a purpose clause."],
+    ["___ the weather was cold, the team continued playing.", "Although", "Despite", "Because of", "Although introduces a contrast clause."],
+  ],
+  [
+    ["The children stayed indoors ___ it was raining.", "because", "because of", "in spite of", "Because introduces a reason clause."],
+    ["How ___ water should we bring?", "much", "many", "several", "Water is uncountable."],
+    ["Nina wants ___ a new language.", "to learn", "learning", "learn", "Want is followed by a to-infinitive."],
+    ["The roads were flooded. ___, the school closed early.", "Therefore", "Although", "Because", "Therefore introduces a result."],
+    ["I took notes ___ I would remember the instructions.", "so that", "in order to", "despite", "So that introduces a purpose clause."],
+  ],
+  [
+    ["We stopped for lunch ___ we were hungry.", "because", "because of", "despite", "Because introduces a clause."],
+    ["There aren't ___ seats near the window.", "many", "much", "a little", "Seats are plural and countable."],
+    ["You should ___ a helmet when cycling.", "wear", "to wear", "wearing", "Should takes the base verb."],
+    ["___ the long delay, everyone remained calm.", "Despite", "Although", "Even though", "Despite introduces a noun phrase."],
+    ["The shop put up a sign ___ warn customers about the wet floor.", "in order to", "so that", "because of", "In order to takes a base verb."],
+  ],
+  [
+    ["The meeting ended early ___ everyone agreed.", "because", "because of", "despite", "Because introduces a reason clause."],
+    ["Could I have ___ milk in my tea?", "a little", "a few", "many", "Milk is uncountable."],
+    ["We decided ___ the train rather than drive.", "to take", "take", "taking", "Decide is followed by a to-infinitive."],
+    ["The museum was closed ___ a power cut.", "due to", "although", "so that", "Due to introduces a noun phrase."],
+    ["We trained every day ___ improve our endurance.", "so as to", "so that", "because of", "So as to is followed by a base verb."],
+  ],
+  [
+    ["She stayed home ___ she had a fever.", "because", "because of", "in spite of", "Because introduces a reason clause."],
+    ["There is ___ sugar left, enough for one cup of tea.", "a little", "a few", "many", "Use a little with uncountable nouns."],
+    ["Dad promised ___ us at the station.", "to meet", "meet", "meeting", "Promise is followed by a to-infinitive."],
+    ["___ the team lost the match, they played well.", "Although", "Despite", "In spite of", "Although introduces a clause."],
+    ["We booked early ___ we could get seats together.", "so that", "so as to", "because of", "So that introduces a purpose clause."],
+  ],
+];
+const mockCorrections = [
+  [
+    ["My brother go to college every morning.", "goes", "Use goes with a third-person singular subject."],
+    ["There are much students waiting outside.", "many", "Use many with plural countable nouns."],
+    ["The new bridge was build last year.", "built", "Use the past participle in the passive."],
+    ["She has worked here since three years.", "for", "Use for with a duration."],
+    ["The committee recommended to postpone the meeting.", "postponing", "Recommend is followed by an -ing form."],
+  ],
+  [
+    ["He doesn't likes spicy food.", "like", "Use the base verb after does not."],
+    ["I bought an new notebook yesterday.", "a", "Use a before a consonant sound."],
+    ["The food is prepare fresh every morning.", "prepared", "Use the past participle after be in the passive."],
+    ["By the time we arrived, the tickets had already sell out.", "sold", "Use the past participle after had."],
+    ["The manager suggested that we should reviewing the figures.", "review", "Use the base verb after should."],
+  ],
+  [
+    ["The children was excited about the trip.", "were", "Use were with a plural subject."],
+    ["This route is more short than the other one.", "shorter", "Use -er for this comparative."],
+    ["I have know her since primary school.", "known", "Use the past participle after have."],
+    ["Despite of the heavy rain, the tour went ahead.", "despite", "Despite introduces a noun phrase directly."],
+    ["We look forward to meet the new colleagues.", "meeting", "After look forward to, use an -ing form."],
+  ],
+  [
+    ["She can speaks three languages.", "speak", "Use the base verb after can."],
+    ["There is two chairs beside the desk.", "are", "Use there are with a plural noun."],
+    ["They used to playing football after school.", "play", "Use the base verb after used to."],
+    ["The report has already been send to the director.", "sent", "Use the past participle after been in the passive."],
+    ["The consultant insisted on to check the figures personally.", "checking", "After insist on, use an -ing form."],
+  ],
+  [
+    ["My sister don't drink coffee.", "doesn't", "Use does not with a third-person singular subject."],
+    ["The kitchen is cleanest than the bathroom.", "cleaner", "Use the comparative before than."],
+    ["She enjoys to read novels after work.", "reading", "Enjoy is followed by an -ing form."],
+    ["I have lived here since five months.", "for", "Use for with a period of time."],
+    ["The instructions were so confusing that nobody knew what doing.", "to do", "Use a question word plus a to-infinitive here."],
+  ],
+];
 const harderVocabulary = [
   [10, "contract", ["contract", "review", "project", "career"],
     "The proposed work is already described in the project plan. Before hiring the designer, both parties must sign a separate ____ setting out the payment and cancellation terms."],
@@ -126,9 +177,9 @@ const finalPractice = [
     ],
     grammar: [
       ["A2", "choice", "Of all the singers at the festival, Ava gave ____ performance. The judges ranked her first.", "the best", ["better", "best", "the better"], "Use “the best” to describe the highest-ranked performance in a group."],
-      ["A2", "fill", "After art class, the paintbrushes ____ in warm water before they go back in the cupboard.", "are washed", [], "Use “are” plus the past participle for a plural subject in the present simple passive.", "Use WASH in the present simple passive."],
+      ["A2", "fill", "After art class, the paintbrushes ____ in warm water before they go back in the cupboard.", "are washed", ["is washed", "are washing"], "Use “are” plus the past participle for a plural subject in the present simple passive."],
       ["B1", "choice", "There ____ a bank on this corner. These days the building is a gym.", "used to be", ["use to be", "used to being", "was used be"], "Use “used to be” for a situation that existed in the past and has changed."],
-      ["B1", "fill", "The town hall ____ by a young architect in 1984.", "was designed", [], "Use “was” and the past participle for a singular subject in the past simple passive.", "Use DESIGN in the past simple passive."],
+      ["B1", "fill", "The town hall ____ by a young architect in 1984.", "was designed", ["were designed", "was design"], "Use “was” and the past participle for a singular subject in the past simple passive."],
       ["B1", "choice", "We brought a torch ____ see the path after sunset.", "so as to", ["so that", "because of", "in case"], "Use “so as to” followed by the base verb to express purpose."],
     ],
   },
@@ -145,7 +196,7 @@ const finalPractice = [
       ["A2", "choice", "I normally cycle to the office, but right now ____ a taxi because my bike has a flat tyre.", "I'm taking", ["I take", "I took", "I've taken"], "Use the present continuous for the action in progress right now."],
       ["B1", "choice", "Sara ____ in this flat since she started university and still lives there.", "has lived", ["lives", "is living", "lived"], "Use the present perfect with “since” for a situation that continues to the present."],
       ["A2", "choice", "There isn’t ____ flour left in the bag, so we need to buy some before baking.", "much", ["many", "a few", "several"], "Use “much” with an uncountable noun such as “flour”."],
-      ["B1", "fill", "On Sundays, Maya enjoys ____ the guitar with friends.", "playing", [], "Use the -ing form after “enjoy” when it is followed by another verb.", "Use the correct form of PLAY."],
+      ["B1", "fill", "On Sundays, Maya enjoys ____ the guitar with friends.", "playing", ["to play", "play"], "Use the -ing form after “enjoy” when it is followed by another verb."],
     ],
   },
 ];
@@ -239,7 +290,7 @@ function buildMockTestBank() {
       if (!remember(question)) throw new Error("Duplicate word-family item");
       return question;
     });
-    const grammarTypes = ["choice", "fill", "correction", "apply"];
+    const grammarTypes = ["choice"];
     const grammar = grammarTypes.flatMap((type, typeIndex) => levelSequence[type].map((level, position) => {
       for (let attempt = 0; attempt < 160; attempt++) {
         const lessonIndex = (testIndex * 3 + position * 3 + typeIndex * 5 + attempt) % 20;
@@ -249,15 +300,23 @@ function buildMockTestBank() {
         const [name, people, place, item] = grammarContexts[lessonIndex];
         const variant = [name, people, place, item];
         const raw = grammarQuestion(lessonIndex, patternIndex, type, testIndex * 20 + position, variant, level);
-        if (type === "fill") {
-          raw.cue = `Word or grammar cue: ${mockFillCues[lessonPatternKeys[lessonIndex]][patternIndex]}.`;
-        }
         if (!remember(raw)) continue;
         return { ...raw, options: raw.options.map(option => ({ value: option, label: option })) };
       }
       throw new Error(`No unique mock item for ${type} ${position + 1}`);
     }));
-    return spreadFinalPractice([...context, ...matching, ...wordForms, ...grammar], testIndex);
+    const inline = mockInline[testIndex].map(([prompt, answer, wrong1, wrong2, explanation], i) => ({
+      type: "fill", level: levelSequence.fill[i], prompt, cue: "", answers: [answer],
+      options: vocabularyMockChoices({ options: [answer, wrong1, wrong2] }), explanation,
+    }));
+    const corrections = mockCorrections[testIndex].map(([prompt, answer, explanation], i) => ({
+      type: "correction", level: levelSequence.correction[i], prompt, cue: "", answers: [answer],
+      options: [], explanation,
+    }));
+    for (const item of [...inline, ...corrections]) {
+      if (!remember(item)) throw new Error("Duplicate mock grammar question");
+    }
+    return spreadFinalPractice([...context, ...matching, ...wordForms, ...grammar, ...inline, ...corrections], testIndex);
   });
 }
 
@@ -273,7 +332,7 @@ function buildMockTest(index) {
 
 function mockCorrect(question, response) {
   if (!response?.trim()) return false;
-  const wholeSentence = question.type === "apply" || question.type === "correction";
+  const wholeSentence = false;
   return question.answers.some(answer =>
     normalizeGrammarAnswer(answer, wholeSentence) === normalizeGrammarAnswer(response, wholeSentence));
 }

@@ -65,9 +65,9 @@ function renderMockTests() {
   content.innerHTML = `${shell}<section class="panel mock-step">
     ${meter}
     <div class="quiz-meta"><span>${part} · ${name}</span><span>${matching ? `Questions ${first + 1}–${last + 1}` : `Question ${index + 1} of 40`}</span></div>
-    <h4 class="question" tabindex="-1" data-mock-question>${matching ? "Match each word to its meaning" : mockPrompt(question.prompt)}</h4>
+    <h4 class="question" tabindex="-1" data-mock-question>${matching ? "Match each word to its meaning" : question.type === "fill" ? mockInlinePrompt(question, responses[index] ?? "", index) : mockPrompt(question.prompt)}</h4>
     <p>${instruction} ${text(question.cue)}</p>
-    ${matching ? mockMatching(questions, responses, first, last) : mockFields(question, responses[index] ?? "", index)}
+    ${matching ? mockMatching(questions, responses, first, last) : question.type === "fill" ? "" : mockFields(question, responses[index] ?? "", index)}
     <div class="controls">
       ${first > 0 ? mockButton("jump", "Previous", { value: first - 1 }) : ""}
       ${last < 39 ? mockButton("jump", "Next", { primary: true, value: last + 1 }) : ""}
@@ -77,7 +77,14 @@ function renderMockTests() {
 }
 
 function mockPrompt(prompt) {
-  return text(prompt).replace(/_{3,5}/, '<span class="blank" aria-label="blank">_____</span>');
+  return text(prompt).replace(/_{3,5}/g, '<span class="blank" aria-label="blank">_____</span>');
+}
+
+function mockInlinePrompt(question, response, index) {
+  const options = question.options.map(({ value, label }) => `<label class="mock-inline-option">
+    <input type="radio" name="mock-answer-${index}" data-mock-answer="${index}" value="${text(value)}" ${value === response ? "checked" : ""}>
+    <span>${text(label)}</span></label>`).join(' <span aria-hidden="true" class="mock-option-slash">/</span> ');
+  return text(question.prompt).replace(/_{3,5}/, `<span class="mock-inline-options" role="group" aria-label="Choose the correct option">${options}</span>`);
 }
 
 function mockMatching(questions, responses, first, last) {
@@ -130,7 +137,7 @@ function mockResults(attempt) {
     return `<article class="panel mock-result" id="mock-result-${index + 1}" tabindex="-1">
       <p class="quiz-meta"><span>Question ${index + 1} · ${mockTypeDetails[question.type][0]} · ${question.level}</span>
         <span>${statuses[index]}</span></p>
-      <h4>${mockPrompt(question.prompt)}</h4>
+      <h4>${question.type === "fill" ? text(question.prompt).replace(/_{3,5}/, () => question.options.map(option => text(option.label)).join(" / ")) : mockPrompt(question.prompt)}</h4>
       <p>Your answer: <strong>${response ? text(mockAnswerLabel(question, response)) : "—"}</strong></p>
       ${right ? "" : `<p>Correct answer: <strong>${text(mockAnswerLabel(question, question.answers[0]))}</strong></p><p>${text(question.explanation)}</p>`}
     </article>`;
