@@ -64,6 +64,27 @@ const levelSequence = {
   correction: ["A2", "A2", "B1"],
   apply: ["B1", "B2", "B2"],
 };
+// Grammar fill-in questions need a base form or a bounded choice of function words.
+const mockFillCues = {
+  present: ["DO (present simple)", "DO (present simple)", "DO (present simple)", "BE (present simple)", "WHO / WHERE", "DO (present simple)", "DO (present simple)", "BE (present simple)"],
+  habits: ["WALK", "SHARE", "NOT INTERRUPT", "HAVE", "BE", "LISTEN", "NOT USE", "HELP"],
+  frequency: ["ALWAYS / NEVER", "ALWAYS / NEVER", "USUALLY / RARELY", "USUALLY / RARELY", "OFTEN / MANY", "SOMETIMES / ALWAYS", "ALWAYS / NEVER", "OFTEN / HARDLY EVER"],
+  quantity: ["MUCH / MANY", "MUCH / MANY", "A LITTLE / A FEW", "SEVERAL / MUCH / A LITTLE", "ANY / MANY", "A FEW / A LITTLE", "PLENTY OF / SEVERAL", "SOME / MANY"],
+  comparison: ["CHEAP", "CLOSE", "QUIET", "GOOD", "CHEAP", "SMALL", "GOOD", "LESS / LEAST / MORE"],
+  articles: Array(8).fill("A / AN / THE"),
+  progressive: ["WRITE", "BUILD", "INCREASE", "BE (present continuous)", "BE (present continuous)", "DRIVE", "NOT USE", "WAIT"],
+  advice: ["SHOULD / SHOULDN’T", "SHOULD / SHOULDN’T", "ASK", "CHECK", "LISTEN", "SHOULD / SHOULDN’T", "BRING", "THANK"],
+  perfect: ["USE", "VISIT", "HAVE (present perfect)", "NOT HAVE", "SINCE / FOR", "SINCE / FOR", "HAVE (present perfect)", "LOSE"],
+  passive: ["WASH", "POUR", "WEIGH", "BE (present simple passive)", "BE (present simple passive)", "REMOVE", "NOT COOK", "KEEP"],
+  ability: ["REMEMBER", "IDENTIFY", "MEMORISE", "CAN / COULD", "BE (present simple)", "RECALL", "BE (present simple)", "EXPLAIN"],
+  timeAbility: ["CAN (past ability)", "BE ABLE TO", "BE ABLE TO (past ability)", "CAN / COULD", "CAN (past ability)", "USE", "NOT BE ABLE TO (past ability)", "CAN / COULD"],
+  gerund: ["TAKE", "PHOTOGRAPH", "TOUCH", "BUY", "EDIT", "SHOW", "PHOTOGRAPH", "SHARE"],
+  purpose: ["WARN", "MAKE", "NOT DISTURB", "DRAW", "SHOW", "READ", "SEE", "EXPLAIN"],
+  used: Array(8).fill("USE TO (past habit)"),
+  past: ["DESIGN", "RELEASE", "RELEASE", "DO (past simple)", "BE (past simple passive)", "PUBLISH (past simple)", "BE (past simple)", "BE (past simple passive)"],
+  will: ["WILL / WON’T", "WILL / WON’T", "WILL / WON’T", "WILL / WON’T", "MAKE", "HIRE", "WILL / WON’T", "ANSWER"],
+  future: ["BE GOING TO", "BE GOING TO", "WILL / BE GOING TO", "BE", "BE GOING TO", "WILL / BE GOING TO", "OPEN", "NOT BE"],
+};
 const harderVocabulary = [
   [10, "contract", ["contract", "review", "project", "career"],
     "The proposed work is already described in the project plan. Before hiring the designer, both parties must sign a separate ____ setting out the payment and cancellation terms."],
@@ -228,6 +249,9 @@ function buildMockTestBank() {
         const [name, people, place, item] = grammarContexts[lessonIndex];
         const variant = [name, people, place, item];
         const raw = grammarQuestion(lessonIndex, patternIndex, type, testIndex * 20 + position, variant, level);
+        if (type === "fill") {
+          raw.cue = `Word or grammar cue: ${mockFillCues[lessonPatternKeys[lessonIndex]][patternIndex]}.`;
+        }
         if (!remember(raw)) continue;
         return { ...raw, options: raw.options.map(option => ({ value: option, label: option })) };
       }
